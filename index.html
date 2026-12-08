@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection de Logiciels et Outils</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .search-container {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 1.2rem;
+        }
+
+        .file-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .file-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Couleurs pastel alternées pour chaque ligne */
+        .file-item:nth-child(8n+1) { background: linear-gradient(135deg, #ffeaa7, #fab1a0); }
+        .file-item:nth-child(8n+2) { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
+        .file-item:nth-child(8n+3) { background: linear-gradient(135deg, #fd79a8, #e84393); }
+        .file-item:nth-child(8n+4) { background: linear-gradient(135deg, #55efc4, #00b894); }
+        .file-item:nth-child(8n+5) { background: linear-gradient(135deg, #fdcb6e, #e17055); }
+        .file-item:nth-child(8n+6) { background: linear-gradient(135deg, #81ecec, #00cec9); }
+        .file-item:nth-child(8n+7) { background: linear-gradient(135deg, #fab1a0, #e17055); }
+        .file-item:nth-child(8n+8) { background: linear-gradient(135deg, #a29bfe, #74b9ff); }
+
+        .file-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: #667eea;
+            filter: brightness(1.1);
+        }
+
+        .file-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .file-item:hover::before {
+            opacity: 1;
+        }
+
+        .file-link {
+            text-decoration: none;
+            color: #2d3436;
+            display: block;
+            font-weight: 600;
+            font-size: 1rem;
+            line-height: 1.4;
+            transition: all 0.3s ease;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .file-link:hover {
+            color: #2d3436;
+            transform: scale(1.02);
+        }
+
+        .file-size {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .category-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px 25px;
+            margin: 30px 0 20px 0;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .stats {
+                gap: 20px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+    <link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+    <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" defer></script>
+    <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Collection de Logiciels</h1>
+            <p>Archive complète d'outils et applications</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="total-files">194</span>
+                    <span class="stat-label">Fichiers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">25+</span>
+                    <span class="stat-label">Catégories</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="🔍 Rechercher un fichier...">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="file-grid" id="fileGrid">
+                <div class="file-item">
+                    <a href="00000_Crack_OFFICE_WINDOWS_2025.rar" class="file-link">00000_Crack_OFFICE_WINDOWS_2025.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="10 GIGA Bitcasa.rar" class="file-link">10 GIGA Bitcasa.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="1stFlip FlipBook Creator Pro 2.7.28.rar" class="file-link">1stFlip FlipBook Creator Pro 2.7.28.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="ACDSEE PRO FR 9.1.0.452 X86 X64.rar" class="file-link">ACDSEE PRO FR 9.1.0.452 X86 X64.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="ACDSee Video Studio 2.0.0.588 (x64) + Crack.rar" class="file-link">ACDSee Video Studio 2.0.0.588 (x64) + Crack.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Activer_Visionneuse_de_photos_Windows_sur_Windows_10.rar" class="file-link">Activer_Visionneuse_de_photos_Windows_sur_Windows_10.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Adobe Acrobat Pro 2025 25.1.20531 [Win x64 Multi Précracké].rar" class="file-link">Adobe Acrobat Pro 2025 25.1.20531 [Win x64 Multi Précracké].rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Adobe Dreamweaver 2021 v21.0.0.15392 (x64) MA.rar" class="file-link">Adobe Dreamweaver 2021 v21.0.0.15392 (x64) MA.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Adobe Dreamweaver CS6 PORTABLE.rar" class="file-link">Adobe Dreamweaver CS6 PORTABLE.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Adobe Photoshop 2025 26.8.1.8.rar" class="file-link">Adobe Photoshop 2025 26.8.1.8.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Adobe_Dreamweaver 2021 21.5 Fr ok.rar" class="file-link">Adobe_Dreamweaver 2021 21.5 Fr ok.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Advanced Directory Printer.rar" class="file-link">Advanced Directory Printer.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Advanced Renamer 4.13 x64 avec licence.rar" class="file-link">Advanced Renamer 4.13 x64 avec licence.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Advanced Renamer v4.08 Commercial (x64) Multilingue Pré-activé.rar" class="file-link">Advanced Renamer v4.08 Commercial (x64) Multilingue Pré-activé.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="AI 2025 Pascal windows Deepseek.rar" class="file-link">AI 2025 Pascal windows Deepseek.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Amazing Slider v7.0 Enterprise Multilingual + Keygen.rar" class="file-link">Amazing Slider v7.0 Enterprise Multilingual + Keygen.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="AmazonPhotosSetup.rar" class="file-link">AmazonPhotosSetup.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="AMS Photo Collage Maker 9.35.rar" class="file-link">AMS Photo Collage Maker 9.35.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Apowersoft Watermark Remover 1.4.19.1 + Crack TESTER OK SUPER.rar" class="file-link">Apowersoft Watermark Remover 1.4.19.1 + Crack TESTER OK SUPER.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Apowersoft Watermark Remover v1.4.10.1 Multilingual Portable OK.rar" class="file-link">Apowersoft Watermark Remover v1.4.10.1 Multilingual Portable OK.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Aurora 3D Animation Maker 20.01.30.rar" class="file-link">Aurora 3D Animation Maker 20.01.30.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Auto Clicker 1.3.1.rar" class="file-link">Auto Clicker 1.3.1.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="AutoPlay Menu Builder 8.0.2459.rar" class="file-link">AutoPlay Menu Builder 8.0.2459.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Belgium eID-QuickInstaller 5.1.8.6030.rar" class="file-link">Belgium eID-QuickInstaller 5.1.8.6030.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Bitsum Process Lasso pré-activé 16.0.0.42_(x64)_(x86).rar" class="file-link">Bitsum Process Lasso pré-activé 16.0.0.42_(x64)_(x86).rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Bitwarden-Installer-1.19.0.rar" class="file-link">Bitwarden-Installer-1.19.0.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Blumentals Easy CSS Menu 5.4.0.38 avec Keygen.rar" class="file-link">Blumentals Easy CSS Menu 5.4.0.38 avec Keygen.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="BorderMaker 5.0.rar" class="file-link">BorderMaker 5.0.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="BOX creation de livre image pour phpBB2.rar" class="file-link">BOX creation de livre image pour phpBB2.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="BraveBrowserSetup.rar" class="file-link">BraveBrowserSetup.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Bulk Crap Uninstaller 5.9.0.rar" class="file-link">Bulk Crap Uninstaller 5.9.0.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Burning.ROM.Express.2015.16.0.11000 OK.rar" class="file-link">Burning.ROM.Express.2015.16.0.11000 OK.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="calculatrice windows 10.rar" class="file-link">calculatrice windows 10.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Chat GPT.rar" class="file-link">Chat GPT.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="CheatEngine65.rar" class="file-link">CheatEngine65.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="ChromeSetup.rar" class="file-link">ChromeSetup.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Classic Shell Setup MENU windows.rar" class="file-link">Classic Shell Setup MENU windows.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Claude-Setup-x64.rar" class="file-link">Claude-Setup-x64.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Clavier+ 11.4.1.rar" class="file-link">Clavier+ 11.4.1.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Clique_Droit_V_Finale.rar" class="file-link">Clique_Droit_V_Finale.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="clé mega cle pascal + les toiles.rar" class="file-link">clé mega cle pascal + les toiles.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="cobian-backup-11-2-0-582-es-en-br-fr-de-it-cn-ru-win.rar" class="file-link">cobian-backup-11-2-0-582-es-en-br-fr-de-it-cn-ru-win.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="comodo-dragon-internet-browser-46-9-15-425.rar" class="file-link">comodo-dragon-internet-browser-46-9-15-425.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Context Menu Editor 5114.rar" class="file-link">Context Menu Editor 5114.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Context Menu Tuner 3.0.rar" class="file-link">Context Menu Tuner 3.0.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="ConTEXTv0_986.rar" class="file-link">ConTEXTv0_986.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Coolcolor Text Generator v1.0 Portable.rar" class="file-link">Coolcolor Text Generator v1.0 Portable.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="CrystalDiskInfo-windows-9.6.3-33454.rar" class="file-link">CrystalDiskInfo-windows-9.6.3-33454.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="curseur rainbow 2017.rar" class="file-link">curseur rainbow 2017.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Cyotek WebCopy Copier des sites Web localement pour une navigation hors ligne 1.9.1.872-x64.rar" class="file-link">Cyotek WebCopy Copier des sites Web localement pour une navigation hors ligne 1.9.1.872-x64.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="DesktopOK v11.49.rar" class="file-link">DesktopOK v11.49.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Destroy Windows 10 Spying 2.2.2.2 Final.rar" class="file-link">Destroy Windows 10 Spying 2.2.2.2 Final.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Directory List and Print Pro v4.12 Portable.rar" class="file-link">Directory List and Print Pro v4.12 Portable.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Directory Lister Pro 2.48 Enterprise - Français [Microsoft].rar" class="file-link">Directory Lister Pro 2.48 Enterprise - Français [Microsoft].rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="dotnetfx35setup.rar" class="file-link">dotnetfx35setup.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="dotNetFx40_Full_setup.rar" class="file-link">dotNetFx40_Full_setup.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="DP Animation Maker 3.5.30 + crack.rar" class="file-link">DP Animation Maker 3.5.30 + crack.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Dr. Folder 2.9.2 avec crack.rar" class="file-link">Dr. Folder 2.9.2 avec crack.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Dropbox Installer.rar" class="file-link">Dropbox Installer.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="DUCSetup IP _v4_1_1.rar" class="file-link">DUCSetup IP _v4_1_1.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Duplicate Photos Fixer Pro 1.3.1086.1046.rar" class="file-link">Duplicate Photos Fixer Pro 1.3.1086.1046.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Découpeur vidéo rapide Joiner 6.8.1.rar" class="file-link">Découpeur vidéo rapide Joiner 6.8.1.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Easy Duplicate Finder 7.34.0.72 avec keygen.rar" class="file-link">Easy Duplicate Finder 7.34.0.72 avec keygen.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="easy-thumbnails_IMAGE_thumbnails_3.00_anglais_10898.rar" class="file-link">easy-thumbnails_IMAGE_thumbnails_3.00_anglais_10898.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="eID-QuickInstaller-407-7466-signed_tcm226-258853.rar" class="file-link">eID-QuickInstaller-407-7466-signed_tcm226-258853.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="EximiousSoft Banner Maker Pro 3.65 Crack complet.rar" class="file-link">EximiousSoft Banner Maker Pro 3.65 Crack complet.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="ffmpeg-2024-01-11-git-5e751dabc5-essentials_build.rar" class="file-link">ffmpeg-2024-01-11-git-5e751dabc5-essentials_build.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="FileBot_5.1.7_x64 Jusque 2026 MAI.rar" class="file-link">FileBot_5.1.7_x64 Jusque 2026 MAI.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="FilelistCreator X64.rar" class="file-link">FilelistCreator X64.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="FileMenu Tools 7.8.rar" class="file-link">FileMenu Tools 7.8.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="FileZilla Pro v3.68 (x64).rar" class="file-link">FileZilla Pro v3.68 (x64).rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="FileZilla_Server-0_9_53.rar" class="file-link">FileZilla_Server-0_9_53.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Firefox Installer.rar" class="file-link">Firefox Installer.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Folder Marker Pro v3.2 MULTI Pre-Activated.rar" class="file-link">Folder Marker Pro v3.2 MULTI Pre-Activated.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Folder2Iso31-Win64bit.rar" class="file-link">Folder2Iso31-Win64bit.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="FotoJet Collage Maker 1.3.6.rar" class="file-link">FotoJet Collage Maker 1.3.6.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Free_Video_Flip_And_Rotate_2.1.9.827.rar" class="file-link">Free_Video_Flip_And_Rotate_2.1.9.827.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="frontpage 2008 fr Expression_Web.rar" class="file-link">frontpage 2008 fr Expression_Web.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Glary Utilities Pro 6.24.0.28 OK.rar" class="file-link">Glary Utilities Pro 6.24.0.28 OK.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="google drive install 2019.rar" class="file-link">google drive install 2019.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="GoogleDriveSetup.rar" class="file-link">GoogleDriveSetup.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Google_Chrome_(64bit)_v137.0.7151.104.rar" class="file-link">Google_Chrome_(64bit)_v137.0.7151.104.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Greenshot-INSTALLER-1.2.10.6-RELEASE.rar" class="file-link">Greenshot-INSTALLER-1.2.10.6-RELEASE.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="httrack-3.49.2.rar" class="file-link">httrack-3.49.2.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="icon SevenDriveIconChanger disk dur icone change.rar" class="file-link">icon SevenDriveIconChanger disk dur icone change.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="icosauve_icosauve_4.2.1.2_francais_10427 Sauvegarder la position des icônes sur le bureau.rar" class="file-link">icosauve_icosauve_4.2.1.2_francais_10427 Sauvegarder la position des icônes sur le bureau.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Internet Download Manager (IDM) 6.42 Build 41 Final Multilingual + SUPER CLEAN Crack.rar" class="file-link">Internet Download Manager (IDM) 6.42 Build 41 Final Multilingual + SUPER CLEAN Crack.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="JavaSetup8u201.rar" class="file-link">JavaSetup8u201.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="JDownloader2_Clean_Installer.rar" class="file-link">JDownloader2_Clean_Installer.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="JDownloaderSetup.rar" class="file-link">JDownloaderSetup.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="jre-8u451-windows-i586-iftw.rar" class="file-link">jre-8u451-windows-i586-iftw.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="JS_Collector_setup.rar" class="file-link">JS_Collector_setup.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="kdrive 15 GIGA en ligne + programmes.rar" class="file-link">kdrive 15 GIGA en ligne + programmes.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="kDrive-3.6.11.20250415.rar" class="file-link">kDrive-3.6.11.20250415.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="lastpass_x64.rar" class="file-link">lastpass_x64.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Light_Image_Resizer_7.2.0.106.rar" class="file-link">Light_Image_Resizer_7.2.0.106.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Lively Wallpaper 2026.rar" class="file-link">Lively Wallpaper 2026.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="MediaInfo portable.rar" class="file-link">MediaInfo portable.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="mega.nz cle pascal509.rar" class="file-link">mega.nz cle pascal509.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="MEGAsync.rar" class="file-link">MEGAsync.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="MEGAsyncSetup64.rar" class="file-link">MEGAsyncSetup64.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="MENU windows Classic Shell Setup.rar" class="file-link">MENU windows Classic Shell Setup.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="MICROSOFT EXPRESSION STUDIO 4 ULTIMATE.rar" class="file-link">MICROSOFT EXPRESSION STUDIO 4 ULTIMATE.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="MICROSOFT frontpage.rar" class="file-link">MICROSOFT frontpage.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="MicrosoftEdgeSetup.rar" class="file-link">MicrosoftEdgeSetup.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="MiSetup2.2.0.7032_2717.rar" class="file-link">MiSetup2.2.0.7032_2717.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Mod To Mp3 Ok Fonctionnel.rar" class="file-link">Mod To Mp3 Ok Fonctionnel.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Mot de passe recovery recALL.rar" class="file-link">Mot de passe recovery recALL.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Mozilla_Firefox_(64bit)_v138.0.rar" class="file-link">Mozilla_Firefox_(64bit)_v138.0.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="MPC-HC.2.4.3.x64.rar" class="file-link">MPC-HC.2.4.3.x64.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Nero Burning Rom 2021 v23.0.1.8 Portable.rar" class="file-link">Nero Burning Rom 2021 v23.0.1.8 Portable.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Nero.Burning..ROM.2015.Plus portable.rar" class="file-link">Nero.Burning..ROM.2015.Plus portable.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Notepad++.8.4.2.Installer.x64.rar" class="file-link">Notepad++.8.4.2.Installer.x64.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Office Tab Pro 18.00.rar" class="file-link">Office Tab Pro 18.00.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Office Tab Pro v18.00 Multilingual Pre-Activated.rar" class="file-link">Office Tab Pro v18.00 Multilingual Pre-Activated.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="old calculatrice win10.rar" class="file-link">old calculatrice win10.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="OldSkoolDemoMaker_v2.23.402_Freeware.rar" class="file-link">OldSkoolDemoMaker_v2.23.402_Freeware.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="OneDriveSetup.rar" class="file-link">OneDriveSetup.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="OperaSetup.rar" class="file-link">OperaSetup.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Outil de recherche avancé Everything-1.4.1.1027.x64-Setup.rar" class="file-link">Outil de recherche avancé Everything-1.4.1.1027.x64-Setup.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Paint Shop Pro 9.rar" class="file-link">Paint Shop Pro 9.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="pCloud_Windows_5.0.1_64x.rar" class="file-link">pCloud_Windows_5.0.1_64x.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="photo-reducteur.rar" class="file-link">photo-reducteur.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="PhotoFiltre Studio X.rar" class="file-link">PhotoFiltre Studio X.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Photolemur 2.3.0.1775 + Crack.rar" class="file-link">Photolemur 2.3.0.1775 + Crack.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="PhotoScissors v9.3.0.rar" class="file-link">PhotoScissors v9.3.0.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Pictures_To_Exe_Deluxe_8.0.12.rar" class="file-link">Pictures_To_Exe_Deluxe_8.0.12.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Pixillion Image Converter Plus 10.15 incl keygen.rar" class="file-link">Pixillion Image Converter Plus 10.15 incl keygen.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="PixPlant 5.0.40 Full Crack.rar" class="file-link">PixPlant 5.0.40 Full Crack.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="pompeur de site httrack-3.49.2.rar" class="file-link">pompeur de site httrack-3.49.2.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Processus Bitsum Lasso Pro v15.0.3.22.rar" class="file-link">Processus Bitsum Lasso Pro v15.0.3.22.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="qbittorrent_5.1.0_x64_setup.rar" class="file-link">qbittorrent_5.1.0_x64_setup.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Rainbow_Mac_Cursors_by_pkuwyc.rar" class="file-link">Rainbow_Mac_Cursors_by_pkuwyc.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Rainmeter-4.5.15.rar" class="file-link">Rainmeter-4.5.15.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Rainmeter.rar" class="file-link">Rainmeter.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="reflex eaux sur image.rar" class="file-link">reflex eaux sur image.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="renamer_ant_renamer_2.10.0_francais_11103.rar" class="file-link">renamer_ant_renamer_2.10.0_francais_11103.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Reset Windows Password 9.3.0.937 Advanced Edition Multi-langue.rar" class="file-link">Reset Windows Password 9.3.0.937 Advanced Edition Multi-langue.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="resource-hacker_4-5-30_en_13014.rar" class="file-link">resource-hacker_4-5-30_en_13014.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="ResumeMaker Professional 20 Deluxe.rar" class="file-link">ResumeMaker Professional 20 Deluxe.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Revo Uninstaller Pro v5.4 Final.rar" class="file-link">Revo Uninstaller Pro v5.4 Final.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="RoboTask_10.3.5_(x64).rar" class="file-link">RoboTask_10.3.5_(x64).rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="RocketDock-v1.3.5.rar" class="file-link">RocketDock-v1.3.5.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="RocketDock3in1bydp_.rar" class="file-link">RocketDock3in1bydp_.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Rotateur vidéo 4.8.rar" class="file-link">Rotateur vidéo 4.8.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="rufus-3.9 portable.rar" class="file-link">rufus-3.9 portable.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="rufus-4.9p.rar" class="file-link">rufus-4.9p.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Safari.rar" class="file-link">Safari.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="SevenDriveIconChanger disk dur icone change.rar" class="file-link">SevenDriveIconChanger disk dur icone change.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="simple-static-ip_1-3-0_en_308482.rar" class="file-link">simple-static-ip_1-3-0_en_308482.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Sothink DHTML Menu.rar" class="file-link">Sothink DHTML Menu.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Sothink JavaScript Web Scroller 2.00 Build 80623.rar" class="file-link">Sothink JavaScript Web Scroller 2.00 Build 80623.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Sothink Logo Maker Professional.4.4.4625 Installeur Win x64 Anglais Préactivé.rar" class="file-link">Sothink Logo Maker Professional.4.4.4625 Installeur Win x64 Anglais Préactivé.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Sothink_JavaScript_Web_Scroller_2.10.90218_www.dl4all.com.rar" class="file-link">Sothink_JavaScript_Web_Scroller_2.10.90218_www.dl4all.com.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="star menu windows 10 ok super classic-shell_4-3-1_fr_424089.rar" class="file-link">star menu windows 10 ok super classic-shell_4-3-1_fr_424089.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="StartAllBack menu windows 11 v3.2.2 Multilingual Pre-Activated.rar" class="file-link">StartAllBack menu windows 11 v3.2.2 Multilingual Pre-Activated.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="StartAllBack++ v3.8.13.5197 (x64) Multilingue pré-activé.rar" class="file-link">StartAllBack++ v3.8.13.5197 (x64) Multilingue pré-activé.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="SteamSetup.rar" class="file-link">SteamSetup.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="streamfab_online_6230.rar" class="file-link">streamfab_online_6230.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="SumatraPDF-3.5.2-64-install.rar" class="file-link">SumatraPDF-3.5.2-64-install.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Summitsoft Logo Design Studio Pro Édition Vectorielle 2.0.4.1.rar" class="file-link">Summitsoft Logo Design Studio Pro Édition Vectorielle 2.0.4.1.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="supprimer-windows-defender.rar" class="file-link">supprimer-windows-defender.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Tag.And.Rename.v3.9.3.Multilingual.Cracked-rG.rar" class="file-link">Tag.And.Rename.v3.9.3.Multilingual.Cracked-rG.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Teleport_Pro_1.69.rar" class="file-link">Teleport_Pro_1.69.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="TeraCopy Pro 3.26 + License Key.rar" class="file-link">TeraCopy Pro 3.26 + License Key.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="TeraCopy Pro 3.6.0.4 Pro-Pré-enregistré - Install & Portable.rar" class="file-link">TeraCopy Pro 3.6.0.4 Pro-Pré-enregistré - Install & Portable.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="testdisk-7.0.win.rar" class="file-link">testdisk-7.0.win.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Texefex.v3.1-Texte webmaster.rar" class="file-link">Texefex.v3.1-Texte webmaster.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Thunderbird Setup 52.7.0.rar" class="file-link">Thunderbird Setup 52.7.0.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="ThunderSoft GIF Maker v4.5 Portable.rar" class="file-link">ThunderSoft GIF Maker v4.5 Portable.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="ThunderSoft Video to HTML5 Converter 3.8.0.rar" class="file-link">ThunderSoft Video to HTML5 Converter 3.8.0.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="ThunderSoft Video to HTML5 Converter v3.2.0 Portable.rar" class="file-link">ThunderSoft Video to HTML5 Converter v3.2.0 Portable.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="TikTok Installer.rar" class="file-link">TikTok Installer.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Total Audio MP3 Converter mod to mp3.rar" class="file-link">Total Audio MP3 Converter mod to mp3.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="ToYcon_0.9.rar" class="file-link">ToYcon_0.9.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Unlocker1.9.2.rar" class="file-link">Unlocker1.9.2.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Video Rotator 4.8.2.rar" class="file-link">Video Rotator 4.8.2.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Video Thumbnails Maker Platinum 18.0.0.0 Repack OK.rar" class="file-link">Video Thumbnails Maker Platinum 18.0.0.0 Repack OK.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Vignettes vidéo Maker Platinum v18.0 Multilingue Portable.rar" class="file-link">Vignettes vidéo Maker Platinum v18.0 Multilingue Portable.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="VLC_Media_Player_(64bit)_v3.0.21_2.rar" class="file-link">VLC_Media_Player_(64bit)_v3.0.21_2.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="VNC-5.2.3-Windows.rar" class="file-link">VNC-5.2.3-Windows.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="VovSoft SEO Checker v7.4 Multilingue Portable.rar" class="file-link">VovSoft SEO Checker v7.4 Multilingue Portable.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="VroomHTML.rar" class="file-link">VroomHTML.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="W0ndershare UniC0nverter v16.4.0.192 (x64) Multilingual Portable.rar" class="file-link">W0ndershare UniC0nverter v16.4.0.192 (x64) Multilingual Portable.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Win10 All Settings 1.4.rar" class="file-link">Win10 All Settings 1.4.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Windows 10 Gestionnaire 3.1.8 FR (Install & Portable) Crackés.rar" class="file-link">Windows 10 Gestionnaire 3.1.8 FR (Install & Portable) Crackés.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="WINRAR70x86x64FinalFrançaisLicenceFR.rar" class="file-link">WINRAR 70 x86 x64 Final Français Licence FR.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="WinSCP-6.5.3-Setup.rar" class="file-link">WinSCP-6.5.3-Setup.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Wondershare UniConverter v16.5.1.250 (x64) Multilingual Pre-Activated.rar" class="file-link">Wondershare UniConverter v16.5.1.250 (x64) Multilingual Pre-Activated.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Xara 3D Maker v7.0.0.415 + Crack + Tutorial.rar" class="file-link">Xara 3D Maker v7.0.0.415 + Crack + Tutorial.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Xenu Link Sleuth vérifie les sites Web à la recherche de liens brisés.rar" class="file-link">Xenu Link Sleuth vérifie les sites Web à la recherche de liens brisés.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="XiaomiCloud-1.2.7.rar" class="file-link">XiaomiCloud-1.2.7.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Yamicsoft Windows 10 Manager 3.6.1.rar" class="file-link">Yamicsoft Windows 10 Manager 3.6.1.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Yamicsoft Windows 11 Manager 1.4.1 Win x64 Multi Préactivé.rar" class="file-link">Yamicsoft Windows 11 Manager 1.4.1 Win x64 Multi Préactivé.rar</a>
+                </div>
+                <div class="file-item">
+                    <a href="Éditeur_JavaScript_PRO.rar" class="file-link">Éditeur_JavaScript_PRO.rar</a>
+                </div>
+            </div>
+
+            <div class="no-results" id="noResults" style="display: none;">
+                <p>🔍 Aucun fichier trouvé correspondant à votre recherche.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>📁 Collection complète • Dernière mise à jour : Juillet 2025</p>
+        </div>
+    </div>
+
+    <script>
+        // Fonction de recherche
+        const searchInput = document.getElementById('searchInput');
+        const fileGrid = document.getElementById('fileGrid');
+        const noResults = document.getElementById('noResults');
+        const totalFilesCounter = document.getElementById('total-files');
+        
+        // Compter le nombre total de fichiers
+        const totalFiles = fileGrid.children.length;
+        totalFilesCounter.textContent = totalFiles;
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const fileItems = fileGrid.children;
+            let visibleCount = 0;
+
+            for (let i = 0; i < fileItems.length; i++) {
+                const fileItem = fileItems[i];
+                const fileName = fileItem.querySelector('.file-link').textContent.toLowerCase();
+                
+                if (fileName.includes(searchTerm)) {
+                    fileItem.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    fileItem.style.display = 'none';
+                }
+            }
+
+            // Afficher/masquer le message "aucun résultat"
+            if (visibleCount === 0 && searchTerm !== '') {
+                noResults.style.display = 'block';
+                fileGrid.style.display = 'none';
+            } else {
+                noResults.style.display = 'none';
+                fileGrid.style.display = 'grid';
+            }
+
+            // Mettre à jour le compteur
+            totalFilesCounter.textContent = searchTerm === '' ? totalFiles : visibleCount;
+        });
+
+        // Animation au survol pour améliorer l'UX
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileItems = document.querySelectorAll('.file-item');
+            
+            fileItems.forEach((item, index) => {
+                // Animation d'apparition progressive
+                setTimeout(() => {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateY(20px)';
+                    item.style.transition = 'all 0.5s ease';
+                    
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    }, 50);
+                }, index * 20);
+            });
+        });
+    </script>
+</body>
+</html>
